@@ -504,7 +504,9 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
             if (!isInputParseError) {
-                umami.trackEvent('convert-error', errorMessage);
+                if (window.umami) {
+                    umami.track('convert-error', { message: errorMessage.slice(0, 500) });
+                }
             }
         }
     });
